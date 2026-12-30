@@ -1,0 +1,88 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Fraunces', Georgia, serif; background: #2f7fd8; overflow-x: hidden; }
+img { display: block; width: 100%; user-select: none; pointer-events: none; }
+
+.journey { position: relative; height: 100vh; height: 100svh; overflow: hidden; }
+.day, .world, .veil, .stars { position: absolute; inset: 0; }
+.day { background: linear-gradient(#1565c9, #55a7ee 55%, #c4e6ff); }
+
+.title {
+  position: absolute; top: 11%; width: 100%; padding: 0 1rem; z-index: 3;
+  text-align: center; color: #fff; font-weight: 300;
+  font-size: clamp(2rem, 5.5vw, 4.8rem); text-shadow: 0 4px 30px #0b468f80;
+}
+.hero { position: absolute; inset: 0; display: grid; place-items: center; z-index: 2; }
+.hero-zoom { width: min(92vw, 880px); will-change: transform; }
+
+.passer { position: absolute; width: min(34vw, 420px); z-index: 4; opacity: .85; }
+.p0 { left: -8%; top: 24%; }  .p1 { right: -10%; top: 32%; }
+.p2 { left: 4%; bottom: 0; }  .p3 { right: 2%; bottom: 4%; }
+
+.mist {
+  position: absolute; left: 50%; top: 50%; width: 100vmax; height: 100vmax;
+  margin: -50vmax 0 0 -50vmax; border-radius: 50%; z-index: 5;
+  background: radial-gradient(circle, #fff 46%, #ffffffc0 56%, #fff0 70%);
+  transform: scale(0);
+}
+.veil {
+  --hole: -35vmax; z-index: 6; visibility: hidden; pointer-events: none; background: #fff;
+  -webkit-mask-image: radial-gradient(circle, transparent var(--hole), #000 calc(var(--hole) + 35vmax));
+  mask-image: radial-gradient(circle, transparent var(--hole), #000 calc(var(--hole) + 35vmax));
+}
+.bank { position: absolute; top: 15%; width: 75vmax; }
+.bank.left { left: -20%; }  .bank.right { right: -20%; }
+
+.world {
+  visibility: hidden;
+  background:
+    radial-gradient(ellipse at 50% 108%, #ffd9b8 0, #ffd9b800 55%),
+    linear-gradient(#2c2a6e, #6f63b5 38%, #c59ad0 68%, #f7bfc4);
+}
+.stars {
+  background-image: radial-gradient(1.5px 1.5px at 20% 30%, #fff, #fff0),
+    radial-gradient(1px 1px at 70% 60%, #fff, #fff0), radial-gradient(1.5px 1.5px at 45% 10%, #fff, #fff0);
+  background-size: 230px 190px; opacity: .7;
+  -webkit-mask-image: linear-gradient(#000, transparent 60%); mask-image: linear-gradient(#000, transparent 60%);
+}
+
+.slot { position: absolute; width: min(28vw, 50vh); translate: -50% -50%; }
+.thunder { left: 18%; top: 29%; }  .cumulus { left: 50%; top: 22%; }
+.cirrus { left: 82%; top: 31%; }   .stratus { left: 31%; top: 70%; }
+.nimbus { left: 69%; top: 68%; }
+
+.choice { width: 100%; background: none; border: 0; cursor: pointer; font: inherit; color: #fff; }
+.bob { display: block; position: relative; }
+.choice img { transition: scale .5s, filter .5s; filter: drop-shadow(0 18px 24px #241b5a55); }
+.choice:hover img, .choice:focus-visible img { scale: 1.08; filter: drop-shadow(0 0 26px #fff9) brightness(1.08); }
+.choice:focus-visible { outline: 2px solid #fff; outline-offset: 4px; border-radius: 40%; }
+.name {
+  display: block; font-size: clamp(1.15rem, 2.2vw, 1.8rem); font-weight: 500;
+  text-shadow: 0 2px 14px #1c1450, 0 0 4px #1c1450;
+  opacity: 0; translate: 0 8px; transition: opacity .3s, translate .3s;
+}
+.choice:hover .name, .choice:focus-visible .name { opacity: 1; translate: 0 0; }
+@media (hover: none) { .name { opacity: 1; translate: 0 0; } }
+
+.bolt {
+  position: absolute; left: 46%; top: 68%; width: 12%; height: 34%; background: #fff3a6; opacity: 0;
+  clip-path: polygon(55% 0, 10% 55%, 45% 55%, 25% 100%, 95% 38%, 58% 38%, 85% 0);
+  animation: flash 4.5s infinite;
+}
+@keyframes flash { 0%, 62%, 68%, 74%, 100% { opacity: 0; } 65%, 71% { opacity: 1; } }
+.rain {
+  position: absolute; left: 24%; right: 24%; top: 72%; height: 30%;
+  background: repeating-linear-gradient(105deg, #fff0 0 13px, #dcebffcc 13px 14.5px);
+  -webkit-mask-image: linear-gradient(#000, transparent); mask-image: linear-gradient(#000, transparent);
+  animation: fall 1s linear infinite;
+}
+@keyframes fall { to { background-position: -14px 52px; } }
+
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+@media (max-aspect-ratio: 4/5) {
+  .slot { width: min(52vw, 27vh); }
+  .thunder { left: 28%; top: 13%; }  .cumulus { left: 72%; top: 28%; }
+  .cirrus { left: 29%; top: 46%; }   .stratus { left: 70%; top: 64%; }
+  .nimbus { left: 36%; top: 83%; }
+}
+@media (prefers-reduced-motion: reduce) { .bolt, .rain { animation: none; } }
